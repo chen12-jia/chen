@@ -1,10 +1,10 @@
 /**
   ******************************************************************************
   * @file    main.c
-  * @brief   任务 2：K1 控制蜂鸣器「短-短-短-长-长-长」循环
-  * @note    上电即开始循环；按一下 K1 暂停，再按一下继续。
+  * @brief   任务 2：K1 控制蜂鸣器「短-短-长」循环
+  * @note    上电即循环；按一下 K1 暂停，再按一下继续。
+  *          按键"松开电平"在上电时自动检测，K1 低有效/高有效都不用改代码。
   *          BEEP_MODE = 0 有源（直流），= 1 无源（2.7 kHz 方波）
-  *          KEY_PRESS_LEVEL = 0 低电平有效（上拉），= 1 高电平有效（下拉）
   ******************************************************************************
   */
 
@@ -15,9 +15,8 @@
 #define BEEP_MODE           0        /* 0：有源（直流）  1：无源（方波） */
 #define BEEP_TONE_HZ        2700U    /* 方波频率，2~4 kHz 都可以 */
 
-#define KEY_PRESS_LEVEL     0        /* 按下时的电平：0 低有效  1 高有效 */
-
-static uint8_t g_run = 1U;           /* 1：循环响；0：暂停（上电默认响） */
+static uint8_t g_run      = 1U;      /* 1：循环响；0：暂停 */
+static uint8_t g_key_idle = 1U;      /* 上电时 PA0 的电平，即"松开"电平 */
 
 #if (BEEP_MODE == 1)
 /**
@@ -42,7 +41,7 @@ static void Delay_us(uint32_t us)
   */
 static void BEEP_Tone(uint32_t ms)
 {
-    uint32_t half   = 500000U / BEEP_TONE_HZ;         /* 半周期 us，2.7 kHz -> 185 us */
+    uint32_t half   = 500000U / BEEP_TONE_HZ;         /* 半周期 us */
     uint32_t cycles = (ms * BEEP_TONE_HZ) / 1000U;    /* 总周期数 */
 
     while (cycles--)
@@ -70,7 +69,7 @@ static void Beep_once(uint32_t ms)
 }
 
 /**
-  * @brief  K1 初始化：PA0
+  * @brief  K1 初始化：PA0 上拉输入，并记录"松开"电平
   */
 static void KEY_GPIO_Config(void)
 {
@@ -79,23 +78,22 @@ static void KEY_GPIO_Config(void)
     RCC_APB2PeriphClockCmd(RCC_APB2Periph_GPIOA, ENABLE);
 
     GPIO_InitStructure.GPIO_Pin   = GPIO_Pin_0;
+    GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_IPU;
     GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
-#if (KEY_PRESS_LEVEL == 0)
-    GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_IPU;    /* 上拉输入，按下为低 */
-#else
-    GPIO_InitStructure.GPIO_Mode  = GPIO_Mode_IPD;    /* 下拉输入，按下为高 */
-#endif
     GPIO_Init(GPIOA, &GPIO_InitStructure);
+
+    Delay(5);                                                /* 等电平稳定 */
+    g_key_idle = GPIO_ReadInputDataBit(GPIOA, GPIO_Pin_0);   /* 松开时的电平 */
 }
 
 /**
-  * @brief  读 K1 当前是否按下
+  * @brief  读 K1 当前是否按下（与松开电平不同即为按下）
   */
 static uint8_t KEY_IsPressed(void)
 {
     uint8_t level = GPIO_ReadInputDataBit(GPIOA, GPIO_Pin_0);
 
-    return (level == (uint8_t)KEY_PRESS_LEVEL) ? 1U : 0U;
+    return (level != g_key_idle) ? 1U : 0U;
 }
 
 /**
@@ -124,7 +122,7 @@ static uint8_t KEY_Scan(void)
 
 /**
   * @brief  等待 ms 毫秒，期间每 10 ms 查一次按键
-  * @retval 1：按键切换了循环状态，提前返回；0：正常等满
+  * @retval 1：按键切换了循环状态；0：正常等满
   */
 static uint8_t Delay_WithKey(__IO uint32_t ms)
 {
@@ -138,7 +136,7 @@ static uint8_t Delay_WithKey(__IO uint32_t ms)
             g_run = (uint8_t)(!g_run);
             if (!g_run)
             {
-                BEEP_Off();          /* 暂停时立即静音 */
+                BEEP_Off();
             }
             return 1U;
         }
@@ -154,45 +152,35 @@ static uint8_t Delay_WithKey(__IO uint32_t ms)
 
 /**
   * @brief  播一轮「短 短 长」，期间响应按键
-  * @retval 1：被按键中断；0：完整播完一轮
   */
 static uint8_t Beep_three_Check(void)
 {
-    Beep_once(DELAY_SHORT);                      /* 第一声：短 */
+    Beep_once(DELAY_SHORT);
     if (Delay_WithKey(DELAY_GAP)) return 1U;
 
-    Beep_once(DELAY_SHORT);                      /* 第二声：短 */
+    Beep_once(DELAY_SHORT);
     if (Delay_WithKey(DELAY_GAP)) return 1U;
-	
-    Beep_once(DELAY_SHORT);                      /* 第三声：短 */
-    if (Delay_WithKey(DELAY_ROUND_END)) return 1U;
-	
-    Beep_once(DELAY_LONG);                       /* 第四声：长 */
-    if (Delay_WithKey(DELAY_LONG)) return 1U;
 
-	  Beep_once(DELAY_LONG);                       /* 第五声：长 */
-    if (Delay_WithKey(DELAY_LONG)) return 1U;
-	
-  	Beep_once(DELAY_LONG);                       /* 第六声：长 */
+    Beep_once(DELAY_LONG);
     if (Delay_WithKey(DELAY_ROUND_END)) return 1U;
-	
+
     return 0U;
 }
 
 int main(void)
 {
-    BEEP_GPIO_Config();              /* PA8 推挽输出，上电默认静音 */
-    KEY_GPIO_Config();               /* K1：PA0 输入 */
+    BEEP_GPIO_Config();
+    KEY_GPIO_Config();
 
     while (1)
     {
         if (g_run)
         {
-            Beep_three_Check();      /* 循环播放，按键随时可打断 */
+            Beep_three_Check();
         }
         else
         {
-            if (KEY_Scan())          /* 暂停中按 K1 恢复 */
+            if (KEY_Scan())
             {
                 g_run = 1U;
             }
