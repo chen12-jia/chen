@@ -1,7 +1,7 @@
 /**
   ******************************************************************************
   * @file    main.c
-  * @brief   任务 2：K1 控制蜂鸣器「短-短-长」循环
+  * @brief   任务 2：K1 控制蜂鸣器「短-短-短-长-长-长」循环
   * @note    上电即开始循环；按一下 K1 暂停，再按一下继续。
   *          BEEP_MODE = 0 有源（直流），= 1 无源（2.7 kHz 方波）
   *          KEY_PRESS_LEVEL = 0 低电平有效（上拉），= 1 高电平有效（下拉）
@@ -163,10 +163,19 @@ static uint8_t Beep_three_Check(void)
 
     Beep_once(DELAY_SHORT);                      /* 第二声：短 */
     if (Delay_WithKey(DELAY_GAP)) return 1U;
-
-    Beep_once(DELAY_LONG);                       /* 第三声：长 */
+	
+    Beep_once(DELAY_SHORT);                      /* 第三声：短 */
     if (Delay_WithKey(DELAY_ROUND_END)) return 1U;
+	
+    Beep_once(DELAY_LONG);                       /* 第四声：长 */
+    if (Delay_WithKey(DELAY_LONG)) return 1U;
 
+	  Beep_once(DELAY_LONG);                       /* 第五声：长 */
+    if (Delay_WithKey(DELAY_LONG)) return 1U;
+	
+  	Beep_once(DELAY_LONG);                       /* 第六声：长 */
+    if (Delay_WithKey(DELAY_ROUND_END)) return 1U;
+	
     return 0U;
 }
 

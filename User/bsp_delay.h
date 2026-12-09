@@ -12,8 +12,8 @@
 
 /* 节奏参数：单位毫秒，直接传给 Beep_once() 和 Delay() */
 #define DELAY_SHORT          100U      /* 短鸣 */
-#define DELAY_GAP            150U      /* 两声之间 */
-#define DELAY_LONG           300U      /* 长鸣 */
+#define DELAY_GAP            300U      /* 两声之间 */
+#define DELAY_LONG           500U      /* 长鸣 */
 #define DELAY_ROUND_END      1500U     /* 一轮结束停顿 */
 
 void Delay(__IO uint32_t ms);
