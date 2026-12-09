@@ -1,75 +1,55 @@
 /**
   ******************************************************************************
   * @file    main.c
-  * @brief   任务 2：K1 控制蜂鸣器「短-短-长」循环
-  * @note    上电即循环；按一下 K1 暂停，再按一下继续。
-  *          按键"松开电平"在上电时自动检测，K1 低有效/高有效都不用改代码。
-  *          BEEP_MODE = 0 有源（直流），= 1 无源（2.7 kHz 方波）
+  * @brief   RGB 灯七色循环，K1 可开启/关闭循环
+  * @note    硬件：野火指南者，PB5 红、PB0 绿、PB1 蓝（共阳极，低电平点亮）
+  *          K1：PA0，按一下停止（全灭），再按一下继续；松开电平上电自动识别
   ******************************************************************************
   */
 
 #include "stm32f10x.h"
-#include "bsp_beep.h"
+#include "bsp_led.h"
 #include "bsp_delay.h"
 
-#define BEEP_MODE           0        /* 0：有源（直流）  1：无源（方波） */
-#define BEEP_TONE_HZ        2700U    /* 方波频率，2~4 kHz 都可以 */
+#define LED_STEP_MS     500U      /* 每个状态保持 500 ms */
 
-static uint8_t g_run      = 1U;      /* 1：循环响；0：暂停 */
-static uint8_t g_key_idle = 1U;      /* 上电时 PA0 的电平，即"松开"电平 */
+static uint8_t g_run      = 1U;   /* 1：循环；0：停止（全灭） */
+static uint8_t g_key_idle = 1U;   /* 上电时 PA0 的电平，即“松开”电平 */
 
-#if (BEEP_MODE == 1)
-/**
-  * @brief  微秒级延时（SysTick 单次计时，用于产生方波）
-  */
-static void Delay_us(uint32_t us)
+/* 一个状态：1 = 亮，0 = 灭 */
+typedef struct
 {
-    SysTick->CTRL = 0;
-    SysTick->LOAD = (SystemCoreClock / 1000000U) * us - 1U;
-    SysTick->VAL  = 0;
-    SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_ENABLE_Msk;
+    uint8_t r;
+    uint8_t g;
+    uint8_t b;
+} LED_Step;
 
-    while ((SysTick->CTRL & SysTick_CTRL_COUNTFLAG_Msk) == 0U)
-    {
-    }
+/* 红 → 绿 → 蓝 → 红绿 → 红蓝 → 蓝绿 → 红绿蓝（共 7 种） */
+static const LED_Step s_steps[] =
+{
+    {1, 0, 0},   /* 红 */
+    {0, 1, 0},   /* 绿 */
+    {0, 0, 1},   /* 蓝 */
+    {1, 1, 0},   /* 红绿 */
+    {1, 0, 1},   /* 红蓝 */
+    {0, 1, 1},   /* 蓝绿 */
+    {1, 1, 1},   /* 三色全亮 = 白光 */
+};
 
-    SysTick->CTRL = 0;
+#define LED_STEP_NUM    (sizeof(s_steps) / sizeof(s_steps[0]))
+
+/**
+  * @brief  按状态点亮/熄灭三色灯
+  */
+static void LED_Show(const LED_Step *step)
+{
+    if (step->r) { LED_R_On(); } else { LED_R_Off(); }
+    if (step->g) { LED_G_On(); } else { LED_G_Off(); }
+    if (step->b) { LED_B_On(); } else { LED_B_Off(); }
 }
 
 /**
-  * @brief  无源蜂鸣器：输出 ms 毫秒的方波
-  */
-static void BEEP_Tone(uint32_t ms)
-{
-    uint32_t half   = 500000U / BEEP_TONE_HZ;         /* 半周期 us */
-    uint32_t cycles = (ms * BEEP_TONE_HZ) / 1000U;    /* 总周期数 */
-
-    while (cycles--)
-    {
-        BEEP_On();
-        Delay_us(half);
-        BEEP_Off();
-        Delay_us(half);
-    }
-}
-#endif /* BEEP_MODE == 1 */
-
-/**
-  * @brief  响一声，时长 ms 毫秒
-  */
-static void Beep_once(uint32_t ms)
-{
-#if (BEEP_MODE == 0)
-    BEEP_On();
-    Delay(ms);
-    BEEP_Off();
-#else
-    BEEP_Tone(ms);
-#endif
-}
-
-/**
-  * @brief  K1 初始化：PA0 上拉输入，并记录"松开"电平
+  * @brief  K1 初始化：PA0 上拉输入，并记录“松开”电平
   */
 static void KEY_GPIO_Config(void)
 {
@@ -82,12 +62,12 @@ static void KEY_GPIO_Config(void)
     GPIO_InitStructure.GPIO_Speed = GPIO_Speed_50MHz;
     GPIO_Init(GPIOA, &GPIO_InitStructure);
 
-    Delay(5);                                                /* 等电平稳定 */
+    Delay(5);
     g_key_idle = GPIO_ReadInputDataBit(GPIOA, GPIO_Pin_0);   /* 松开时的电平 */
 }
 
 /**
-  * @brief  读 K1 当前是否按下（与松开电平不同即为按下）
+  * @brief  读 K1 是否按下（与松开电平不同即为按下）
   */
 static uint8_t KEY_IsPressed(void)
 {
@@ -101,7 +81,7 @@ static uint8_t KEY_IsPressed(void)
   */
 static uint8_t KEY_Scan(void)
 {
-    static uint8_t key_up = 1U;      /* 1：松开状态 */
+    static uint8_t key_up = 1U;
 
     if (key_up && KEY_IsPressed())
     {
@@ -134,10 +114,6 @@ static uint8_t Delay_WithKey(__IO uint32_t ms)
         if (KEY_Scan())
         {
             g_run = (uint8_t)(!g_run);
-            if (!g_run)
-            {
-                BEEP_Off();
-            }
             return 1U;
         }
     }
@@ -150,39 +126,33 @@ static uint8_t Delay_WithKey(__IO uint32_t ms)
     return 0U;
 }
 
-/**
-  * @brief  播一轮「短 短 长」，期间响应按键
-  */
-static uint8_t Beep_three_Check(void)
-{
-    Beep_once(DELAY_SHORT);
-    if (Delay_WithKey(DELAY_GAP)) return 1U;
-
-    Beep_once(DELAY_SHORT);
-    if (Delay_WithKey(DELAY_GAP)) return 1U;
-
-    Beep_once(DELAY_LONG);
-    if (Delay_WithKey(DELAY_ROUND_END)) return 1U;
-
-    return 0U;
-}
-
 int main(void)
 {
-    BEEP_GPIO_Config();
-    KEY_GPIO_Config();
+    uint8_t i;
+
+    LED_GPIO_Config();               /* PB5/PB0/PB1 推挽输出，默认全灭 */
+    KEY_GPIO_Config();               /* K1：PA0 输入 */
 
     while (1)
     {
         if (g_run)
         {
-            Beep_three_Check();
+            for (i = 0; i < LED_STEP_NUM; i++)
+            {
+                LED_Show(&s_steps[i]);
+                if (Delay_WithKey(LED_STEP_MS) && !g_run)
+                {
+                    break;           /* 按键关闭循环，跳出本轮 */
+                }
+            }
         }
         else
         {
+            LED_All_Off();           /* 停止时保持全灭 */
+
             if (KEY_Scan())
             {
-                g_run = 1U;
+                g_run = 1U;          /* 再按一下继续 */
             }
             else
             {
