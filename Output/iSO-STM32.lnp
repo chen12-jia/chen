@@ -5,9 +5,10 @@
 "..\..\output\misc.o"
 "..\..\output\stm32f10x_gpio.o"
 "..\..\output\stm32f10x_rcc.o"
-"..\..\output\ledmain.c.o"
 "..\..\output\bsp_led.o"
 "..\..\output\bsp_delay.o"
+"..\..\output\bsp_beep.o"
+"..\..\output\main_k1k2.o"
 --library_type=microlib --strict --scatter "..\..\Output\iSO-STM32.sct"
 --summary_stderr --info summarysizes --map --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers
