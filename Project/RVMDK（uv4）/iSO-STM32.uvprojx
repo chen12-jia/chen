@@ -473,11 +473,6 @@
           <GroupName>USER</GroupName>
           <Files>
             <File>
-              <FileName>main.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\User\main.c</FilePath>
-            </File>
-            <File>
               <FileName>bsp_beep.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\User\bsp_beep.c</FilePath>
@@ -496,6 +491,21 @@
               <FileName>bsp_delay.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\..\User\bsp_delay.h</FilePath>
+            </File>
+            <File>
+              <FileName>main_k1k2.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\main_k1k2.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\bsp_led.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_led.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\bsp_led.h</FilePath>
             </File>
           </Files>
         </Group>
