@@ -7,8 +7,9 @@
 "..\..\output\stm32f10x_rcc.o"
 "..\..\output\stm32f10x_usart.o"
 "..\..\output\bsp_led.o"
-"..\..\output\main_systick_led.o"
-"..\..\output\bsp_systick.o"
+"..\..\output\bsp_usart.o"
+"..\..\output\main_usart_led.o"
+"..\..\output\bsp_beep.o"
 --library_type=microlib --strict --scatter "..\..\Output\iSO-STM32.sct"
 --summary_stderr --info summarysizes --map --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

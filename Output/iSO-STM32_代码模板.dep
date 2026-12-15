@@ -181,7 +181,38 @@ I (..\..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x536651D0)
 I (..\..\Libraries\FWlib\inc\stm32f10x_wwdg.h)(0x536651D0)
 I (..\..\Libraries\FWlib\inc\misc.h)(0x536651D0)
 F (..\..\User\bsp_led.h)(0x6B18F6EB)()
-F (..\..\User\main_systick_led.c)(0x6B208B7B)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\main_systick_led.o --depend ..\..\output\main_systick_led.d)
+F (..\..\User\bsp_usart.c)(0x6B208E44)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\bsp_usart.o --depend ..\..\output\bsp_usart.d)
+I (..\..\User\bsp_usart.h)(0x6B208E44)
+I (..\..\Libraries\CMSIS\stm32f10x.h)(0x536651D0)
+I (..\..\Libraries\CMSIS\core_cm3.h)(0x536651D0)
+I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x54C245B8)
+I (..\..\Libraries\CMSIS\system_stm32f10x.h)(0x536651D0)
+I (..\..\User\stm32f10x_conf.h)(0x558E69F8)
+I (..\..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_bkp.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_can.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_cec.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_crc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_dac.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_dbgmcu.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_dma.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_flash.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_fsmc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_i2c.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_iwdg.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_pwr.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_sdio.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_spi.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_wwdg.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\misc.h)(0x536651D0)
+F (..\..\User\bsp_usart.h)(0x6B208E44)()
+F (..\..\User\main_usart_led.c)(0x6B208F71)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\main_usart_led.o --depend ..\..\output\main_usart_led.d)
 I (..\..\Libraries\CMSIS\stm32f10x.h)(0x536651D0)
 I (..\..\Libraries\CMSIS\core_cm3.h)(0x536651D0)
 I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x54C245B8)
@@ -211,9 +242,10 @@ I (..\..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x536651D0)
 I (..\..\Libraries\FWlib\inc\stm32f10x_wwdg.h)(0x536651D0)
 I (..\..\Libraries\FWlib\inc\misc.h)(0x536651D0)
 I (..\..\User\bsp_led.h)(0x6B18F6EB)
-I (..\..\User\bsp_systick.h)(0x6B208A8C)
-F (..\..\User\bsp_systick.c)(0x6B208A8C)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\bsp_systick.o --depend ..\..\output\bsp_systick.d)
-I (..\..\User\bsp_systick.h)(0x6B208A8C)
+I (..\..\User\bsp_beep.h)(0x6B18F3F6)
+I (..\..\User\bsp_usart.h)(0x6B208E44)
+F (..\..\User\bsp_beep.c)(0x6B18F3F6)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\bsp_beep.o --depend ..\..\output\bsp_beep.d)
+I (..\..\User\bsp_beep.h)(0x6B18F3F6)
 I (..\..\Libraries\CMSIS\stm32f10x.h)(0x536651D0)
 I (..\..\Libraries\CMSIS\core_cm3.h)(0x536651D0)
 I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x54C245B8)
@@ -242,4 +274,4 @@ I (..\..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x536651D0)
 I (..\..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x536651D0)
 I (..\..\Libraries\FWlib\inc\stm32f10x_wwdg.h)(0x536651D0)
 I (..\..\Libraries\FWlib\inc\misc.h)(0x536651D0)
-F (..\..\User\bsp_systick.h)(0x6B208A8C)()
+F (..\..\User\bsp_beep.h)(0x6B18F3F6)()
