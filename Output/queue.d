@@ -1,0 +1,15 @@
+..\..\output\queue.o: ..\..\Libraries\FreeRTOS\Source\queue.c
+..\..\output\queue.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdlib.h
+..\..\output\queue.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
+..\..\output\queue.o: ..\..\Libraries\FreeRTOS\Source\include\FreeRTOS.h
+..\..\output\queue.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
+..\..\output\queue.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+..\..\output\queue.o: ..\..\User\FreeRTOSConfig.h
+..\..\output\queue.o: ..\..\Libraries\FreeRTOS\Source\include\projdefs.h
+..\..\output\queue.o: ..\..\Libraries\FreeRTOS\Source\include\portable.h
+..\..\output\queue.o: ..\..\Libraries\FreeRTOS\Source\include\deprecated_definitions.h
+..\..\output\queue.o: ..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3\portmacro.h
+..\..\output\queue.o: ..\..\Libraries\FreeRTOS\Source\include\mpu_wrappers.h
+..\..\output\queue.o: ..\..\Libraries\FreeRTOS\Source\include\task.h
+..\..\output\queue.o: ..\..\Libraries\FreeRTOS\Source\include\list.h
+..\..\output\queue.o: ..\..\Libraries\FreeRTOS\Source\include\queue.h

@@ -2,7 +2,7 @@
   ******************************************************************************
   * @file    bsp_dht11.c
   * @brief   DHT11 单总线驱动：DATA 接 PE6
-  * @note    时序用 SysTick 做微秒延时，不依赖 DWT，兼容老版本 CMSIS
+  * @note    时序用 DWT 周期计数器做微秒延时（不占用 SysTick，适合 FreeRTOS）
   ******************************************************************************
   */
 
@@ -13,18 +13,26 @@
 /**
   * @brief  微秒延时（SysTick 单次倒数，不依赖 DWT）
   */
+/* 直接操作 DWT 寄存器，不依赖老版本 CMSIS 是否定义 DWT 结构体 */
+#define DWT_CTRL_REG        (*(volatile uint32_t *)0xE0001000UL)
+#define DWT_CYCCNT_REG      (*(volatile uint32_t *)0xE0001004UL)
+#define DEMCR_REG           (*(volatile uint32_t *)0xE000EDFCUL)
+
+static void DWT_Init(void)
+{
+    DEMCR_REG  |= (1UL << 24);          /* 使能 TRCENA */
+    DWT_CYCCNT_REG = 0UL;
+    DWT_CTRL_REG  |= (1UL << 0);        /* 使能 CYCCNT */
+}
+
 static void Delay_us(uint32_t us)
 {
-    SysTick->CTRL = 0;
-    SysTick->LOAD = (SystemCoreClock / 1000000U) * us - 1U;
-    SysTick->VAL  = 0;
-    SysTick->CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_ENABLE_Msk;
+    uint32_t start = DWT_CYCCNT_REG;
+    uint32_t wait  = us * (SystemCoreClock / 1000000U);
 
-    while ((SysTick->CTRL & SysTick_CTRL_COUNTFLAG_Msk) == 0U)
+    while ((DWT_CYCCNT_REG - start) < wait)
     {
     }
-
-    SysTick->CTRL = 0;
 }
 
 static void Delay_ms(uint32_t ms)
@@ -57,6 +65,8 @@ static void DHT11_SetInput(void)
 
 void DHT11_Init(void)
 {
+    DWT_Init();
+
     RCC_APB2PeriphClockCmd(macDHT11_GPIO_CLK, ENABLE);
 
     DHT11_SetOutput();

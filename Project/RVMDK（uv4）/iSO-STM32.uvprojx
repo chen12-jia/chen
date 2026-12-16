@@ -369,7 +369,7 @@
               <MiscControls></MiscControls>
               <Define>STM32F10X_HD, USE_STDPERIPH_DRIVER</Define>
               <Undefine></Undefine>
-              <IncludePath>..\..\Libraries\CMSIS;..\..\User;..\..\Libraries\FWlib\inc;..\..\User\Led;..\..\User\SysTick;..\..\User\usart;..\..\User\ds18b20;..\..\User\Key;..\..\User\beep;..\..\User\lcd</IncludePath>
+              <IncludePath>..\..\Libraries\CMSIS;..\..\User;..\..\Libraries\FWlib\inc;..\..\User\Led;..\..\User\SysTick;..\..\User\usart;..\..\User\ds18b20;..\..\User\Key;..\..\User\beep;..\..\User\lcd;..\..\Libraries\FreeRTOS\Source\include;..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -478,6 +478,91 @@
           <GroupName>USER</GroupName>
           <Files>
             <File>
+              <FileName>main_rtos.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\main_rtos.c</FilePath>
+            </File>
+            <File>
+              <FileName>task_beep.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\task_beep.c</FilePath>
+            </File>
+            <File>
+              <FileName>task_beep.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\task_beep.h</FilePath>
+            </File>
+            <File>
+              <FileName>task_dht11.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\task_dht11.c</FilePath>
+            </File>
+            <File>
+              <FileName>task_dht11.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\task_dht11.h</FilePath>
+            </File>
+            <File>
+              <FileName>task_key.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\task_key.c</FilePath>
+            </File>
+            <File>
+              <FileName>task_key.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\task_key.h</FilePath>
+            </File>
+            <File>
+              <FileName>task_led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\task_led.c</FilePath>
+            </File>
+            <File>
+              <FileName>task_led.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\task_led.h</FilePath>
+            </File>
+            <File>
+              <FileName>task_usart.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\task_usart.c</FilePath>
+            </File>
+            <File>
+              <FileName>task_usart.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\task_usart.h</FilePath>
+            </File>
+            <File>
+              <FileName>app_common.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\app_common.h</FilePath>
+            </File>
+            <File>
+              <FileName>FreeRTOSConfig.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\FreeRTOSConfig.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_beep.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\bsp_beep.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_beep.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\bsp_beep.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_dht11.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\bsp_dht11.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_dht11.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\bsp_dht11.h</FilePath>
+            </File>
+            <File>
               <FileName>bsp_led.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\User\bsp_led.c</FilePath>
@@ -498,19 +583,44 @@
               <FilePath>..\..\User\bsp_usart.h</FilePath>
             </File>
             <File>
-              <FileName>main_usart_led.c</FileName>
+              <FileName>key.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\User\main_usart_led.c</FilePath>
+              <FilePath>..\..\User\key.c</FilePath>
             </File>
             <File>
-              <FileName>bsp_beep.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\User\bsp_beep.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp_beep.h</FileName>
+              <FileName>key.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\..\User\bsp_beep.h</FilePath>
+              <FilePath>..\..\User\key.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>FreeRTOS</GroupName>
+          <Files>
+            <File>
+              <FileName>tasks.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Libraries\FreeRTOS\Source\tasks.c</FilePath>
+            </File>
+            <File>
+              <FileName>queue.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Libraries\FreeRTOS\Source\queue.c</FilePath>
+            </File>
+            <File>
+              <FileName>list.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Libraries\FreeRTOS\Source\list.c</FilePath>
+            </File>
+            <File>
+              <FileName>port.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3\port.c</FilePath>
+            </File>
+            <File>
+              <FileName>heap_4.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\Libraries\FreeRTOS\Source\portable\MemMang\heap_4.c</FilePath>
             </File>
           </Files>
         </Group>

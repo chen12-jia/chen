@@ -47,10 +47,8 @@ void USART1_Config(void)
     USART_ITConfig(USART1, USART_IT_IDLE, ENABLE);   /* 一串结束时触发 */
     USART_Cmd(USART1, ENABLE);
 
-    NVIC_PriorityGroupConfig(NVIC_PriorityGroup_2);
-
     NVIC_InitStructure.NVIC_IRQChannel                   = USART1_IRQn;
-    NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 2;
+    NVIC_InitStructure.NVIC_IRQChannelPreemptionPriority = 6;
     NVIC_InitStructure.NVIC_IRQChannelSubPriority        = 0;
     NVIC_InitStructure.NVIC_IRQChannelCmd                = ENABLE;
     NVIC_Init(&NVIC_InitStructure);
