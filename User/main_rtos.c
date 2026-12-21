@@ -18,6 +18,7 @@
 #include "task_key.h"
 #include "task_usart.h"
 #include "task_dht11.h"
+#include "task_step.h"
 #include "task_lcd.h"
 
 QueueHandle_t     g_led_queue;
@@ -44,6 +45,7 @@ int main(void)
     xTaskCreate(vKeyTask,   "KEY",   256, NULL, 3, NULL);
     xTaskCreate(vUsartTask, "USART", 256, NULL, 3, NULL);
     xTaskCreate(vDht11Task, "DHT11", 256, NULL, 1, NULL);
+    xTaskCreate(vStepTask,  "STEP",  256, NULL, 1, NULL);
     xTaskCreate(vLcdTask,   "LCD",   384, NULL, 1, NULL);
 
     vTaskStartScheduler();          /* 启动调度器，正常情况下不会返回 */

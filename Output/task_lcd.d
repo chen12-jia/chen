@@ -49,4 +49,5 @@
 ..\..\output\task_lcd.o: ..\..\User\lcd/bsp_xpt2046_lcd.h
 ..\..\output\task_lcd.o: ..\..\User\task_dht11.h
 ..\..\output\task_lcd.o: ..\..\User\bsp_dht11.h
+..\..\output\task_lcd.o: ..\..\User\task_step.h
 ..\..\output\task_lcd.o: ..\..\User\task_lcd.h

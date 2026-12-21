@@ -208,7 +208,7 @@ I (..\..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x536651D0)
 I (..\..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x536651D0)
 I (..\..\Libraries\FWlib\inc\stm32f10x_wwdg.h)(0x536651D0)
 I (..\..\Libraries\FWlib\inc\misc.h)(0x536651D0)
-F (..\..\User\main_rtos.c)(0x6B28CAD1)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\flash -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd -I..\..\User\font -I..\..\Libraries\FreeRTOS\Source\include -I..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\main_rtos.o --depend ..\..\output\main_rtos.d)
+F (..\..\User\main_rtos.c)(0x6B28EDBE)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\flash -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd -I..\..\User\font -I..\..\Libraries\FreeRTOS\Source\include -I..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\main_rtos.o --depend ..\..\output\main_rtos.d)
 I (..\..\Libraries\CMSIS\stm32f10x.h)(0x536651D0)
 I (..\..\Libraries\CMSIS\core_cm3.h)(0x536651D0)
 I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x54C245B8)
@@ -256,6 +256,7 @@ I (..\..\User\task_key.h)(0x6B223E00)
 I (..\..\User\task_usart.h)(0x6B223E00)
 I (..\..\User\task_dht11.h)(0x6B28CAD1)
 I (..\..\User\bsp_dht11.h)(0x6B223E06)
+I (..\..\User\task_step.h)(0x6B28EDB5)
 I (..\..\User\task_lcd.h)(0x6B28CAD1)
 F (..\..\User\task_led.c)(0x6B223E00)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\flash -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd -I..\..\User\font -I..\..\Libraries\FreeRTOS\Source\include -I..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\task_led.o --depend ..\..\output\task_led.d)
 I (..\..\Libraries\CMSIS\stm32f10x.h)(0x536651D0)
@@ -486,7 +487,7 @@ I (..\..\User\bsp_dht11.h)(0x6B223E06)
 I (..\..\User\bsp_usart.h)(0x6B223E06)
 I (..\..\User\task_dht11.h)(0x6B28CAD1)
 F (..\..\User\task_dht11.h)(0x6B28CAD1)()
-F (..\..\User\task_lcd.c)(0x6B28D5ED)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\flash -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd -I..\..\User\font -I..\..\Libraries\FreeRTOS\Source\include -I..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\task_lcd.o --depend ..\..\output\task_lcd.d)
+F (..\..\User\task_lcd.c)(0x6B28EE87)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\flash -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd -I..\..\User\font -I..\..\Libraries\FreeRTOS\Source\include -I..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\task_lcd.o --depend ..\..\output\task_lcd.d)
 I (..\..\Libraries\CMSIS\stm32f10x.h)(0x536651D0)
 I (..\..\Libraries\CMSIS\core_cm3.h)(0x536651D0)
 I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x54C245B8)
@@ -535,6 +536,7 @@ I (..\..\User\./font/fonts.h)(0x6B28CAAB)
 I (..\..\User\lcd/bsp_xpt2046_lcd.h)(0x6B28D5FB)
 I (..\..\User\task_dht11.h)(0x6B28CAD1)
 I (..\..\User\bsp_dht11.h)(0x6B223E06)
+I (..\..\User\task_step.h)(0x6B28EDB5)
 I (..\..\User\task_lcd.h)(0x6B28CAD1)
 F (..\..\User\task_lcd.h)(0x6B28CAD1)()
 F (..\..\User\app_common.h)(0x6B223E00)()
@@ -825,6 +827,112 @@ I (..\..\Libraries\FWlib\inc\stm32f10x_wwdg.h)(0x536651D0)
 I (..\..\Libraries\FWlib\inc\misc.h)(0x536651D0)
 I (D:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x54C245B8)
 F (..\..\User\flash\bsp_spi_flash.h)(0x6B28D2D7)()
+F (..\..\User\bsp_i2c.c)(0x6B28EDB5)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\flash -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd -I..\..\User\font -I..\..\Libraries\FreeRTOS\Source\include -I..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\bsp_i2c.o --depend ..\..\output\bsp_i2c.d)
+I (..\..\User\bsp_i2c.h)(0x6B28EDB5)
+I (..\..\Libraries\CMSIS\stm32f10x.h)(0x536651D0)
+I (..\..\Libraries\CMSIS\core_cm3.h)(0x536651D0)
+I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x54C245B8)
+I (..\..\Libraries\CMSIS\system_stm32f10x.h)(0x536651D0)
+I (..\..\User\stm32f10x_conf.h)(0x558E69F8)
+I (..\..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_bkp.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_can.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_cec.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_crc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_dac.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_dbgmcu.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_dma.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_flash.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_fsmc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_i2c.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_iwdg.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_pwr.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_sdio.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_spi.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_wwdg.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\misc.h)(0x536651D0)
+F (..\..\User\bsp_i2c.h)(0x6B28EDB5)()
+F (..\..\User\bsp_mpu6050.c)(0x6B28EDB5)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\flash -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd -I..\..\User\font -I..\..\Libraries\FreeRTOS\Source\include -I..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\bsp_mpu6050.o --depend ..\..\output\bsp_mpu6050.d)
+I (..\..\User\bsp_mpu6050.h)(0x6B28EDB5)
+I (..\..\Libraries\CMSIS\stm32f10x.h)(0x536651D0)
+I (..\..\Libraries\CMSIS\core_cm3.h)(0x536651D0)
+I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x54C245B8)
+I (..\..\Libraries\CMSIS\system_stm32f10x.h)(0x536651D0)
+I (..\..\User\stm32f10x_conf.h)(0x558E69F8)
+I (..\..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_bkp.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_can.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_cec.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_crc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_dac.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_dbgmcu.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_dma.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_flash.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_fsmc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_i2c.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_iwdg.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_pwr.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_sdio.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_spi.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_wwdg.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\misc.h)(0x536651D0)
+I (..\..\User\bsp_i2c.h)(0x6B28EDB5)
+F (..\..\User\bsp_mpu6050.h)(0x6B28EDB5)()
+F (..\..\User\task_step.c)(0x6B28EDB5)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\flash -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd -I..\..\User\font -I..\..\Libraries\FreeRTOS\Source\include -I..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\task_step.o --depend ..\..\output\task_step.d)
+I (..\..\Libraries\FreeRTOS\Source\include\FreeRTOS.h)(0x63731124)
+I (D:\Keil_v5\ARM\ARMCC\include\stddef.h)(0x54C245B8)
+I (D:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x54C245B8)
+I (..\..\User\FreeRTOSConfig.h)(0x6B223E00)
+I (..\..\Libraries\FreeRTOS\Source\include\projdefs.h)(0x63731124)
+I (..\..\Libraries\FreeRTOS\Source\include\portable.h)(0x63731124)
+I (..\..\Libraries\FreeRTOS\Source\include\deprecated_definitions.h)(0x63731124)
+I (..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3\portmacro.h)(0x63731124)
+I (..\..\Libraries\FreeRTOS\Source\include\mpu_wrappers.h)(0x63731124)
+I (..\..\Libraries\FreeRTOS\Source\include\task.h)(0x63731124)
+I (..\..\Libraries\FreeRTOS\Source\include\list.h)(0x63731124)
+I (..\..\User\bsp_i2c.h)(0x6B28EDB5)
+I (..\..\Libraries\CMSIS\stm32f10x.h)(0x536651D0)
+I (..\..\Libraries\CMSIS\core_cm3.h)(0x536651D0)
+I (..\..\Libraries\CMSIS\system_stm32f10x.h)(0x536651D0)
+I (..\..\User\stm32f10x_conf.h)(0x558E69F8)
+I (..\..\Libraries\FWlib\inc\stm32f10x_adc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_bkp.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_can.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_cec.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_crc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_dac.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_dbgmcu.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_dma.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_exti.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_flash.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_fsmc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_gpio.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_i2c.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_iwdg.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_pwr.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_rcc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_rtc.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_sdio.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_spi.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_tim.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_usart.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\stm32f10x_wwdg.h)(0x536651D0)
+I (..\..\Libraries\FWlib\inc\misc.h)(0x536651D0)
+I (..\..\User\bsp_mpu6050.h)(0x6B28EDB5)
+I (..\..\User\task_step.h)(0x6B28EDB5)
+F (..\..\User\task_step.h)(0x6B28EDB5)()
 F (..\..\Libraries\FreeRTOS\Source\tasks.c)(0x63731124)(-c --cpu Cortex-M3 -D__MICROLIB -g -O0 --apcs=interwork --split_sections -I..\..\Libraries\CMSIS -I..\..\User -I..\..\Libraries\FWlib\inc -I..\..\User\Led -I..\..\User\SysTick -I..\..\User\flash -I..\..\User\usart -I..\..\User\ds18b20 -I..\..\User\Key -I..\..\User\beep -I..\..\User\lcd -I..\..\User\font -I..\..\Libraries\FreeRTOS\Source\include -I..\..\Libraries\FreeRTOS\Source\portable\RVDS\ARM_CM3-I "D:\stm32\Demo code\Demo_Code\Project\RVMDK£¨uv4£©\RTE"-I D:\Keil_v5\ARM\PACK\Keil\STM32F1xx_DFP\2.4.1\Device\Include-I D:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="515" -DSTM32F10X_HD -DSTM32F10X_HD -DUSE_STDPERIPH_DRIVER-o ..\..\output\tasks.o --depend ..\..\output\tasks.d)
 I (D:\Keil_v5\ARM\ARMCC\include\stdlib.h)(0x54C245B8)
 I (D:\Keil_v5\ARM\ARMCC\include\string.h)(0x54C245B8)

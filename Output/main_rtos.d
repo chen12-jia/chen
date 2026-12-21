@@ -47,4 +47,5 @@
 ..\..\output\main_rtos.o: ..\..\User\task_usart.h
 ..\..\output\main_rtos.o: ..\..\User\task_dht11.h
 ..\..\output\main_rtos.o: ..\..\User\bsp_dht11.h
+..\..\output\main_rtos.o: ..\..\User\task_step.h
 ..\..\output\main_rtos.o: ..\..\User\task_lcd.h

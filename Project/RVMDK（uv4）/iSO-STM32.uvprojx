@@ -652,6 +652,36 @@
               <FileType>5</FileType>
               <FilePath>..\..\User\flash\bsp_spi_flash.h</FilePath>
             </File>
+            <File>
+              <FileName>bsp_i2c.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\bsp_i2c.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_i2c.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\bsp_i2c.h</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_mpu6050.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\bsp_mpu6050.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp_mpu6050.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\bsp_mpu6050.h</FilePath>
+            </File>
+            <File>
+              <FileName>task_step.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\User\task_step.c</FilePath>
+            </File>
+            <File>
+              <FileName>task_step.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\..\User\task_step.h</FilePath>
+            </File>
 </Files>
         </Group>
         <Group>
