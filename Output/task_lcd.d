@@ -29,6 +29,7 @@
 ..\..\output\task_lcd.o: ..\..\Libraries\FWlib\inc\stm32f10x_wwdg.h
 ..\..\output\task_lcd.o: ..\..\Libraries\FWlib\inc\misc.h
 ..\..\output\task_lcd.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
+..\..\output\task_lcd.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
 ..\..\output\task_lcd.o: ..\..\User\app_common.h
 ..\..\output\task_lcd.o: ..\..\Libraries\FreeRTOS\Source\include\FreeRTOS.h
 ..\..\output\task_lcd.o: D:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
@@ -45,6 +46,7 @@
 ..\..\output\task_lcd.o: ..\..\User\lcd/bsp_ili9341_lcd.h
 ..\..\output\task_lcd.o: ..\..\User\./font/fonts.h
 ..\..\output\task_lcd.o: ..\..\User\./font/fonts.h
+..\..\output\task_lcd.o: ..\..\User\lcd/bsp_xpt2046_lcd.h
 ..\..\output\task_lcd.o: ..\..\User\task_dht11.h
 ..\..\output\task_lcd.o: ..\..\User\bsp_dht11.h
 ..\..\output\task_lcd.o: ..\..\User\task_lcd.h
