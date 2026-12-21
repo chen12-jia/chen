@@ -1,7 +1,7 @@
 /**
   ******************************************************************************
   * @file    task_dht11.c
-  * @brief   DHT11 任务：每 2 s 读一次温湿度并通过串口输出
+  * @brief   DHT11 任务：每 2 s 读一次温湿度，串口输出并更新 LCD 用全局数据
   ******************************************************************************
   */
 
@@ -11,6 +11,10 @@
 #include "bsp_dht11.h"
 #include "bsp_usart.h"
 #include "task_dht11.h"
+
+/* LCD 任务读取这两个变量 */
+volatile DHT11_Data g_env_data;
+volatile uint8_t  g_env_valid = 0U;
 
 void vDht11Task(void *pvParameters)
 {
@@ -29,6 +33,9 @@ void vDht11Task(void *pvParameters)
 
         if (ret == 0U)
         {
+            g_env_data  = data;              /* 更新给 LCD 任务 */
+            g_env_valid = 1U;
+
             sprintf(buf, "DHT11: Temp = %s%u.%u C, Humi = %u.%u %%RH\r\n",
                     data.temp_neg ? "-" : "",
                     data.temp_int, data.temp_dec,
@@ -36,10 +43,12 @@ void vDht11Task(void *pvParameters)
         }
         else if (ret == 1U)
         {
+            g_env_valid = 0U;
             sprintf(buf, "DHT11: no response\r\n");
         }
         else
         {
+            g_env_valid = 0U;
             sprintf(buf, "DHT11: checksum error\r\n");
         }
 

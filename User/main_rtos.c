@@ -1,8 +1,8 @@
 /**
   ******************************************************************************
   * @file    main_rtos.c
-  * @brief   FreeRTOS 主程序：创建队列/互斥量并启动 5 个任务
-  *          任务：LED、蜂鸣器、按键、串口、DHT11
+  * @brief   FreeRTOS 主程序：创建队列/互斥量并启动 6 个任务
+  *          任务：LED、蜂鸣器、按键、串口、DHT11、LCD
   * @note    野火指南者 STM32F103VET6
   ******************************************************************************
   */
@@ -18,6 +18,7 @@
 #include "task_key.h"
 #include "task_usart.h"
 #include "task_dht11.h"
+#include "task_lcd.h"
 
 QueueHandle_t     g_led_queue;
 QueueHandle_t     g_beep_queue;
@@ -43,6 +44,7 @@ int main(void)
     xTaskCreate(vKeyTask,   "KEY",   256, NULL, 3, NULL);
     xTaskCreate(vUsartTask, "USART", 256, NULL, 3, NULL);
     xTaskCreate(vDht11Task, "DHT11", 256, NULL, 1, NULL);
+    xTaskCreate(vLcdTask,   "LCD",   384, NULL, 1, NULL);
 
     vTaskStartScheduler();          /* 启动调度器，正常情况下不会返回 */
 
